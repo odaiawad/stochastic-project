@@ -1,5 +1,5 @@
 
-# R1 — Problem and Model
+# Problem and Model
 ## The Escape Room Challenge
 
 ### 1. The Story Behind the Model
