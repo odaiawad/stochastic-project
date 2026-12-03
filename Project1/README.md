@@ -1,88 +1,112 @@
-# Problem and Model
-## The Escape Room Challenge
+
+# R1 — Problem and Model
+
+## Analyzing Team Activities in an Educational Escape Room
 
 ### 1. The Story Behind the Model
 
-Imagine entering a mysterious room with one goal: find your way out.
+Imagine a team of two students participating in an educational Escape Room challenge.
 
-The door is locked, clues are hidden throughout the room, and several puzzles stand between you and freedom. Every decision matters. You might discover a useful clue, successfully solve a puzzle, get stuck, or eventually decide to give up.
+Their goal is to complete a series of programming puzzles by working together, discussing solutions, and using hints when needed.
 
-But what are the chances of escaping?
+During the activity, teams move between different puzzle-solving stages. Sometimes they continue working on the same puzzle, request a hint, successfully obtain one, or fail to obtain it.
 
-How does the player's current progress influence the possible outcome of the game?
+But how do teams move between these activities?
 
-To explore these questions, we model the Escape Room experience as a **Discrete-Time Markov Chain (DTMC)**. Instead of following every movement of the player, we represent the journey through a set of meaningful stages and study how the player moves between them over time.
+Which activities are most likely to follow one another?
 
-Our goal is to understand the possible paths through the game, estimate the chances of success or failure, and determine how long the experience is expected to last.
+Does obtaining a hint change what the team does next?
 
-### 2. Defining the Player's Journey
+To explore these questions, we use a **Discrete-Time Markov Chain (DTMC)** to model the progression of team activities over time.
 
-We divide the game into five states. Each state represents a different situation in the player's journey.
+Instead of relying on hypothetical probabilities, we use real activity sequences collected during an educational Escape Room experiment.
 
-| State | Name | What It Represents |
+Our goal is to understand team behavior and identify the most common transitions between different activities.
+
+### 2. Dataset Description
+
+This project uses a publicly available dataset from Zenodo titled:
+
+**"Puzzle-solving trace log data in a pair-programming digital educational escape room."**
+
+The dataset accompanies a research study about student interactions, puzzle-solving behavior, and learning outcomes during an educational Escape Room activity.
+
+The main dataset used in our model is `seq_all.csv`.
+
+It contains:
+- Each row represents one participating team.
+- Each column represents one minute of the activity.
+- The recorded activities describe what each team was doing during that minute.
+- The activity sequences cover up to 106 minutes.
+
+The data allows us to follow each team's progress and identify transitions between consecutive activities.
+
+**Dataset Source:** https://zenodo.org/records/14627346
+
+**DOI:** 10.5281/zenodo.14627346
+
+### 3. Definition of States
+
+We represent the recorded team activities using seven states:
+
+| State | Name | Description |
 |---|---|---|
-| S1 | Searching | The player explores the room, looking for hidden clues, keys, or useful objects. |
-| S2 | Solving | The player has found useful information and is attempting to solve a puzzle. |
-| S3 | Stuck | The player is struggling to make progress and cannot solve the current challenge. |
-| S4 | Escaped | The player has successfully solved the challenges and unlocked the exit. |
-| S5 | Gave Up | The player decides to stop trying, bringing the game to an end. |
+| S1 | Puzzle solving 1 | The team works on the first programming puzzle. |
+| S2 | Puzzle solving 2 | The team works on the second programming puzzle. |
+| S3 | Puzzle solving 3 | The team works on the third programming puzzle. |
+| S4 | Puzzle solving 4 | The team works on the fourth programming puzzle. |
+| S5 | Puzzle solving 5 | The team works on the fifth programming puzzle. |
+| S6 | Hint obtained | The team successfully obtains a hint. |
+| S7 | Hint failed to obtain | The team attempts to obtain a hint but is unsuccessful. |
 
-### 3. Understanding the Two Possible Endings
+These states are based on the activity labels recorded in the original `seq_all.csv` file.
 
-The player's journey can end in one of two ways:
+### 4. How the Model Represents Team Activities
 
-**Successful Ending — Escaped (S4)**
+Each team has a sequence of recorded activities over time.
 
-The player solves the challenges, unlocks the door, and leaves the room. This is a successful absorbing state because the game is considered completed once the player escapes.
+For example, a team may follow a sequence such as:
 
-**Unsuccessful Ending — Gave Up (S5)**
+Puzzle solving 1 → Hint obtained → Puzzle solving 1 → Puzzle solving 2 → Puzzle solving 3.
 
-The challenges become too difficult, and the player decides to stop. This is also an absorbing state because the game ends once the player gives up.
+This sequence represents how the team's activity changes from one minute to the next.
 
-The other three states — Searching, Solving, and Stuck — are transient states, as the player can move between them before reaching a final outcome.
+Our model uses these consecutive observations to calculate the probability of transitioning from one activity to another.
 
-### 4. How the Model Represents the Game
-
-The game is not necessarily a straight path. A player may search for clues more than once, move between solving and getting stuck, or return to an earlier stage before making progress.
-
-Our model captures these different possibilities through transition probabilities.
-
-For example:
-- A player in Searching may discover a clue and move to Solving.
-- A player in Solving may struggle and move to Stuck.
-- A player in Stuck may recover, return to Searching, or decide to give up.
-- A player may eventually reach Escaped and successfully complete the game.
-
-This structure allows us to study different possible journeys without having to simulate every individual action.
+By combining the activity sequences of all teams, we can build a transition matrix that represents the observed behavior across the dataset.
 
 ### 5. Modeling Assumptions
 
-To keep the model manageable and mathematically consistent, we make the following assumptions:
+To build our model, we make the following assumptions:
 
-1. Every step represents one meaningful decision or stage transition in the game.
-2. The player starts in the Searching state.
-3. The game rules and difficulty remain unchanged throughout the process.
-4. The player's current state is treated as a sufficient summary of their progress when estimating the next transition.
-5. Once the player reaches Escaped or Gave Up, the game is considered finished, and no further transitions occur.
+1. Each team is treated as one independent process.
+2. Each time step represents one minute of the recorded activity.
+3. The seven recorded activity categories represent the states of our Markov Chain.
+4. Transitions are calculated between consecutive recorded minutes for each team.
+5. Missing observations are not treated as additional states or transitions.
+6. We use a first-order Markov assumption, where the next recorded activity depends on the current activity.
 
-These assumptions simplify the game into a finite-state model that can be analyzed mathematically.
+These assumptions allow us to represent the teams' activities using a finite-state model.
 
 ### 6. Why We Chose a Markov Chain
 
-A Markov Chain is a suitable choice for this project because the Escape Room game can be represented through a finite set of clearly defined states with possible transitions between them.
+A Markov Chain is suitable for this project because the dataset contains real sequences of activities recorded over time.
 
-More importantly, the current stage of the player's journey provides the information needed by our simplified model to describe the next possible stage.
+Each activity can be represented as a state, and changes between consecutive activities can be used to estimate transition probabilities.
 
-This allows us to analyze the player's progress using a transition matrix and answer practical questions about the game's outcomes.
+The current activity provides a simplified representation of the team's progress and allows us to study how teams move between different puzzle-solving stages.
+
+This makes a Discrete-Time Markov Chain an appropriate mathematical approach for analyzing the recorded activity sequences.
 
 ### 7. What We Want to Discover
 
 Through this model, we aim to investigate:
 
-- **Escape Probability:** What is the probability that the player eventually escapes?
-- **Failure Probability:** How likely is the player to give up?
-- **Expected Game Duration:** How many steps are expected before the game ends?
-- **Long-Term Behavior:** What happens to the player's state after many transitions?
-- **Starting Position:** How does beginning in a different state affect the final outcome?
+- **Transition Probabilities:** How likely is a team to move from one activity to another?
+- **Puzzle Progression:** How do teams move between the different puzzle-solving stages?
+- **Hint Usage:** What activities are likely to follow successful or unsuccessful hint attempts?
+- **n-Step Behavior:** How does the distribution of team activities change over multiple minutes?
+- **Long-Run Behavior:** What happens to the activity distribution after many transitions?
+- **Expected Steps:** How many steps are expected until a selected target activity is reached?
 
-Ultimately, this project transforms a simple Escape Room scenario into a mathematical model that helps us understand and analyze the different possible outcomes of the player's journey.
+Ultimately, this project uses real educational Escape Room activity data to understand team behavior through Markov Chain modeling.
