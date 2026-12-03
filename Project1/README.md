@@ -1,42 +1,38 @@
 
-# R1 — Problem and Model
+# Problem and Model
 
-## Analyzing Team Activities in an Educational Escape Room
+## Following the Puzzle Trail: Analyzing Team Activities in an Educational Escape Room
 
-### 1. Problem Description
+### 1. The Idea Behind the Project
 
-Imagine two students working together to escape an educational challenge by solving a series of programming puzzles.
+Imagine two students working together to solve a series of programming puzzles in an educational Escape Room.
 
-Their progress is not always straightforward. They may move between puzzles, successfully obtain a hint, or fail when attempting to get one.
+Their journey is full of challenges. They move from one puzzle to another, sometimes getting help through hints and sometimes failing to obtain them.
 
-**But what determines their next activity?**
+But how do teams move between these activities? What are the most common paths they follow?
 
-In this project, we use a **Discrete-Time Markov Chain (DTMC)** to analyze how teams move between different activities over time.
-
-Our goal is to discover common activity patterns, understand hint usage, and estimate the probabilities of reaching important stages in the challenge.
+In this project, we use a **Discrete-Time Markov Chain (DTMC)** to study real team activities and understand how their progress changes over time.
 
 ### 2. Dataset Description
 
-We use a real-world dataset published on Zenodo:
+We use a real educational Escape Room dataset published on Zenodo.
 
-**Puzzle-solving Trace Log Data in a Pair-Programming Digital Educational Escape Room.**
-
-The main file is `seq_all.csv`, which records the activities of participating teams over time.
+Our main file is `seq_all.csv`, which records team activities during the challenge.
 
 - Each row represents a team.
-- Each time column represents one minute of gameplay.
-- Each recorded value describes the team's activity during that minute.
-- The recorded timeline contains up to 106 minutes.
+- Each column represents one minute of gameplay.
+- Each value describes the team's activity.
+- The recorded timeline covers up to 106 minutes.
 
-**Dataset Source:** https://zenodo.org/records/14627346
+**Dataset:** https://zenodo.org/records/14627346
 
 **DOI:** `10.5281/zenodo.14627346`
 
 ### 3. Definition of States
 
-We represent the team's activities using seven states extracted from the dataset:
+We represent the teams' activities using seven states taken from the dataset:
 
-| State | Name | Description |
+| State | Activity | Description |
 |---|---|---|
 | S1 | Puzzle solving 1 | Working on the first puzzle. |
 | S2 | Puzzle solving 2 | Working on the second puzzle. |
@@ -44,54 +40,57 @@ We represent the team's activities using seven states extracted from the dataset
 | S4 | Puzzle solving 4 | Working on the fourth puzzle. |
 | S5 | Puzzle solving 5 | Working on the fifth puzzle. |
 | S6 | Hint obtained | Successfully obtaining a hint. |
-| S7 | Hint failed to obtain | Attempting to obtain a hint but failing. |
+| S7 | Hint failed to obtain | Failing the attempt to obtain a hint. |
 
-### 4. State Classification
+### 4. State Classification and R5 Target
 
-In the original model, all seven states represent activities that teams may move between.
+The seven states represent activities that teams may move between during the challenge. We will examine the original transition matrix in R2 to identify whether any natural absorbing states exist.
 
-we select two target states:
+For R5, if no natural absorbing states are found, we will select:
 
-- **S5 — Puzzle solving 5:** Reaching the fifth puzzle for the first time.
-- **S7 — Hint failed to obtain:** Experiencing an unsuccessful hint attempt for the first time.
+**S5 — Puzzle solving 5**
 
-These two states will be temporarily treated as absorbing states in a separate version of the transition matrix, allowing us to compare which event is reached first.
+as our target state and temporarily treat it as an absorbing state in a separate matrix.
 
-This modification is only for R5 analysis and does not change the original dataset or transition matrix.
+This allows us to calculate the probability and expected number of minutes required to reach the fifth puzzle for the first time.
+
+This is only a mathematical modification for R5; the original dataset and transition matrix remain unchanged.
 
 ### 5. How the Model Works
 
-Each team has a sequence of activities recorded over time.
+Each team has its own activity sequence.
 
 For example:
 
-Puzzle solving 1 → Hint obtained → Puzzle solving 1 → Puzzle solving 2 → Puzzle solving 3.
+**Puzzle 1 → Hint obtained → Puzzle 1 → Puzzle 2 → Puzzle 3**
 
-We examine consecutive activities to count how often teams move from one state to another.
+We examine consecutive activities to count how often one activity follows another.
 
-These observed transitions are then converted into probabilities to construct the Markov Transition Matrix.
+These counts are converted into probabilities to build our Transition Matrix.
 
 ### 6. Modeling Assumptions and Markov Property
 
-Our model uses the following assumptions:
+Our model is based on the following assumptions:
 
-1. Each team is treated as a separate process.
+1. Each team is treated as an independent process.
 2. Each time step represents one minute.
 3. Missing observations are not treated as states or connected across gaps.
-4. Transition probabilities are estimated from the observed activity sequences.
-5. The current activity is assumed to provide sufficient information to estimate the next activity.
+4. Transition probabilities are calculated from the recorded activities.
+5. The current activity is assumed to provide enough information to estimate the next activity.
 
-The Markov Property is a reasonable simplifying assumption because each recorded activity represents the team's current situation. Therefore, the model estimates the next activity based on the current state rather than the complete history of previous activities.
+The Markov Property is a reasonable simplifying assumption because we use the team's current activity to estimate what happens next, without requiring the complete history of previous activities.
+
+For example, when a team is working on Puzzle 2, the model uses the same transition probabilities from Puzzle 2, regardless of how the team arrived there.
 
 ### 7. Project Objectives
 
-Through this model, we aim to answer:
+Through this model, we aim to discover:
 
-- **Activity Transitions:** Which activities are most likely to follow one another?
+- **Activity Patterns:** Which activities commonly follow one another?
 - **Puzzle Progression:** How do teams move between the five puzzles?
-- **Hint Analysis:** How do successful and unsuccessful hint attempts affect activity transitions?
-- **Long-Run Behavior:** How does the activity distribution change over time?
-- **First-Hit Analysis:** Is the team more likely to reach Puzzle 5 or fail to obtain a hint first?
-- **Expected Steps:** How long does it take to reach one of these target states?
+- **Hint Usage:** What happens after successful and unsuccessful hint attempts?
+- **n-Step Behavior:** How does the team's activity distribution change over time?
+- **Long-Run Behavior:** What happens after many transitions?
+- **Expected Steps:** How long does it take to reach Puzzle 5 for the first time?
 
-Ultimately, this project transforms real educational Escape Room activity records into a mathematical model for understanding and analyzing team behavior.
+Ultimately, our project turns real Escape Room activity records into a mathematical model that helps us understand how teams progress through challenges and use hints.
