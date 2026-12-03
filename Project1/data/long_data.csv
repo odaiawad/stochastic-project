@@ -1,0 +1,732 @@
+teamId,from,to,event
+1b6453,1,1,Start
+1b6453,1,34,Puzzle solving 1
+1b6453,34,34,Puzzle solving 2
+1b6453,34,66,Puzzle solving 3
+1b6453,66,101,Puzzle solving 4
+c1dfd9,1,1,Start
+c1dfd9,1,26,Puzzle solving 1
+c1dfd9,26,51,Puzzle solving 2
+fe5dbb,1,1,Start
+fe5dbb,1,32,Puzzle solving 1
+fe5dbb,32,35,Puzzle solving 2
+fe5dbb,35,83,Puzzle solving 3
+fe5dbb,83,88,Puzzle solving 4
+fe5dbb,88,104,Puzzle solving 5
+0ade7c,1,1,Start
+0ade7c,1,12,Puzzle solving 1
+0ade7c,12,16,Puzzle solving 2
+0ade7c,16,62,Puzzle solving 3
+0ade7c,62,98,Puzzle solving 4
+b1d578,1,1,Start
+b1d578,1,31,Puzzle solving 1
+b1d578,31,33,Puzzle solving 2
+b1d578,33,58,Puzzle solving 3
+b1d578,58,81,Puzzle solving 4
+b1d578,81,87,Puzzle solving 5
+17ba07,1,1,Start
+17ba07,1,54,Puzzle solving 1
+17ba07,54,55,Puzzle solving 2
+17ba07,55,76,Puzzle solving 3
+17ba07,76,97,Puzzle solving 4
+7b5200,1,1,Start
+7b5200,1,20,Puzzle solving 1
+7b5200,20,27,Puzzle solving 2
+bd307a,1,1,Start
+bd307a,1,21,Puzzle solving 1
+bd307a,21,29,Puzzle solving 2
+bd307a,29,70,Puzzle solving 3
+bd307a,70,87,Puzzle solving 4
+bd307a,87,102,Puzzle solving 5
+fa35e1,1,1,Start
+fa35e1,1,17,Puzzle solving 1
+fa35e1,17,24,Puzzle solving 2
+fa35e1,24,46,Puzzle solving 3
+fa35e1,46,100,Puzzle solving 4
+f1abd6,1,1,Start
+f1abd6,1,69,Puzzle solving 1
+f1abd6,69,70,Puzzle solving 2
+f1abd6,70,73,Puzzle solving 3
+1574bd,1,1,Start
+1574bd,1,9,Puzzle solving 1
+1574bd,9,10,Puzzle solving 2
+1574bd,10,43,Puzzle solving 3
+1574bd,43,74,Puzzle solving 4
+1574bd,74,79,Puzzle solving 5
+0716d9,1,1,Start
+0716d9,1,65,Puzzle solving 1
+0716d9,65,68,Puzzle solving 2
+9e6a55,1,1,Start
+9e6a55,1,45,Puzzle solving 1
+9e6a55,45,56,Puzzle solving 2
+b3f0c7,1,1,Start
+b3f0c7,1,23,Puzzle solving 1
+b3f0c7,23,26,Puzzle solving 2
+b3f0c7,26,65,Puzzle solving 3
+b3f0c7,65,90,Puzzle solving 4
+b3f0c7,90,104,Puzzle solving 5
+91032a,1,1,Start
+91032a,1,44,Puzzle solving 1
+91032a,44,44,Puzzle solving 2
+91032a,44,102,Puzzle solving 3
+472b07,1,1,Start
+472b07,1,37,Puzzle solving 1
+472b07,37,37,Puzzle solving 2
+472b07,37,49,Puzzle solving 3
+472b07,49,89,Puzzle solving 4
+472b07,89,95,Puzzle solving 5
+12c6fc,1,1,Start
+12c6fc,1,10,Puzzle solving 1
+12c6fc,10,14,Puzzle solving 2
+12c6fc,14,37,Puzzle solving 3
+12c6fc,37,70,Puzzle solving 4
+12c6fc,70,86,Puzzle solving 5
+d435a6,1,1,Start
+d435a6,1,24,Puzzle solving 1
+d435a6,24,35,Puzzle solving 2
+d435a6,35,89,Puzzle solving 3
+d435a6,89,100,Puzzle solving 4
+f6e112,1,1,Start
+f6e112,1,33,Puzzle solving 1
+f6e112,33,51,Puzzle solving 2
+f6e112,51,99,Puzzle solving 3
+f6e112,99,99,Puzzle solving 4
+887309,1,1,Start
+887309,1,41,Puzzle solving 1
+887309,41,51,Puzzle solving 2
+887309,51,98,Puzzle solving 3
+887309,98,100,Puzzle solving 4
+bc33ea,1,1,Start
+bc33ea,1,43,Puzzle solving 1
+bc33ea,43,47,Puzzle solving 2
+0a57cb,1,1,Start
+0a57cb,1,31,Puzzle solving 1
+0a57cb,31,49,Puzzle solving 2
+0a57cb,49,99,Puzzle solving 3
+0a57cb,99,101,Puzzle solving 4
+7719a1,1,1,Start
+7719a1,1,14,Puzzle solving 1
+7719a1,14,15,Puzzle solving 2
+7719a1,15,88,Puzzle solving 3
+7719a1,88,90,Puzzle solving 4
+7719a1,90,95,Puzzle solving 5
+22d200,1,1,Start
+22d200,1,34,Puzzle solving 1
+22d200,34,38,Puzzle solving 2
+22d200,38,83,Puzzle solving 3
+22d200,83,100,Puzzle solving 4
+632667,1,1,Start
+632667,1,9,Puzzle solving 1
+632667,9,24,Puzzle solving 2
+632667,24,85,Puzzle solving 3
+cb4e52,1,1,Start
+cb4e52,1,33,Puzzle solving 1
+cb4e52,33,49,Puzzle solving 2
+cb4e52,49,98,Puzzle solving 3
+b6692e,1,1,Start
+b6692e,1,51,Puzzle solving 1
+f1f836,1,1,Start
+f1f836,1,26,Puzzle solving 1
+f1f836,26,29,Puzzle solving 2
+f1f836,29,94,Puzzle solving 3
+972a67,1,1,Start
+972a67,1,8,Puzzle solving 1
+972a67,8,11,Puzzle solving 2
+972a67,11,23,Puzzle solving 3
+972a67,23,49,Puzzle solving 4
+972a67,49,61,Puzzle solving 5
+fc074d,1,1,Start
+fc074d,1,9,Puzzle solving 1
+fc074d,9,37,Puzzle solving 2
+cb7a1d,1,1,Start
+cb7a1d,1,9,Puzzle solving 1
+cb7a1d,9,27,Puzzle solving 2
+ca3512,1,1,Start
+ca3512,1,18,Puzzle solving 1
+ca3512,18,22,Puzzle solving 2
+ca3512,22,64,Puzzle solving 3
+ca3512,64,98,Puzzle solving 4
+af3e13,1,1,Start
+af3e13,1,28,Puzzle solving 1
+af3e13,28,45,Puzzle solving 2
+af3e13,45,105,Puzzle solving 3
+92cfce,1,1,Start
+92cfce,1,34,Puzzle solving 1
+92cfce,34,46,Puzzle solving 2
+92cfce,46,96,Puzzle solving 3
+98fbc4,1,1,Start
+98fbc4,1,14,Puzzle solving 1
+98fbc4,14,22,Puzzle solving 2
+98fbc4,22,86,Puzzle solving 3
+98fbc4,86,95,Puzzle solving 4
+fb6443,1,1,Start
+fb6443,1,13,Puzzle solving 1
+fb6443,13,18,Puzzle solving 2
+fb6443,18,62,Puzzle solving 3
+fb6443,62,91,Puzzle solving 4
+827bfc,1,1,Start
+827bfc,1,8,Puzzle solving 1
+827bfc,8,12,Puzzle solving 2
+827bfc,12,59,Puzzle solving 3
+827bfc,59,95,Puzzle solving 4
+64e095,1,1,Start
+64e095,1,21,Puzzle solving 1
+64e095,21,26,Puzzle solving 2
+64e095,26,81,Puzzle solving 3
+2e01e1,1,1,Start
+2e01e1,1,28,Puzzle solving 1
+2e01e1,28,45,Puzzle solving 2
+2e01e1,45,97,Puzzle solving 3
+2e01e1,97,99,Puzzle solving 4
+e1822d,1,1,Start
+e1822d,1,24,Puzzle solving 1
+e1822d,24,28,Puzzle solving 2
+e1822d,28,82,Puzzle solving 3
+b7eb6c,1,1,Start
+b7eb6c,1,15,Puzzle solving 1
+b7eb6c,15,20,Puzzle solving 2
+b7eb6c,20,55,Puzzle solving 3
+b7eb6c,55,89,Puzzle solving 4
+80e28a,1,1,Start
+80e28a,1,31,Puzzle solving 1
+80e28a,31,47,Puzzle solving 2
+80e28a,47,81,Puzzle solving 3
+54ceb9,1,1,Start
+54ceb9,1,19,Puzzle solving 1
+54ceb9,19,35,Puzzle solving 2
+54ceb9,35,82,Puzzle solving 3
+54ceb9,82,88,Puzzle solving 4
+54ceb9,88,104,Puzzle solving 5
+9109c8,1,1,Start
+9109c8,1,15,Puzzle solving 1
+9109c8,15,19,Puzzle solving 2
+9109c8,19,67,Puzzle solving 3
+667be5,1,1,Start
+667be5,1,13,Puzzle solving 1
+667be5,13,20,Puzzle solving 2
+667be5,20,105,Puzzle solving 3
+5a5b0f,1,1,Start
+5a5b0f,1,35,Puzzle solving 1
+5a5b0f,35,65,Puzzle solving 2
+6c1e67,1,1,Start
+6c1e67,1,32,Puzzle solving 1
+6c1e67,32,36,Puzzle solving 2
+6c1e67,36,104,Puzzle solving 3
+511a41,1,1,Start
+511a41,1,19,Puzzle solving 1
+511a41,19,25,Puzzle solving 2
+511a41,25,91,Puzzle solving 3
+1b6453,101,106,Puzzle solving 5
+c1dfd9,51,106,Puzzle solving 3
+0ade7c,98,106,Puzzle solving 5
+17ba07,97,106,Puzzle solving 5
+7b5200,27,106,Puzzle solving 3
+fa35e1,100,106,Puzzle solving 5
+f1abd6,73,106,Puzzle solving 4
+0716d9,68,106,Puzzle solving 3
+9e6a55,56,106,Puzzle solving 3
+91032a,102,106,Puzzle solving 4
+d435a6,100,106,Puzzle solving 5
+f6e112,99,106,Puzzle solving 5
+887309,100,106,Puzzle solving 5
+bc33ea,47,106,Puzzle solving 3
+0a57cb,101,106,Puzzle solving 5
+22d200,100,106,Puzzle solving 5
+632667,85,106,Puzzle solving 4
+cb4e52,98,106,Puzzle solving 4
+b6692e,51,106,Puzzle solving 2
+f1f836,94,106,Puzzle solving 4
+fc074d,37,106,Puzzle solving 3
+cb7a1d,27,106,Puzzle solving 3
+ca3512,98,106,Puzzle solving 5
+af3e13,105,106,Puzzle solving 4
+92cfce,96,106,Puzzle solving 4
+98fbc4,95,106,Puzzle solving 5
+fb6443,91,106,Puzzle solving 5
+827bfc,95,106,Puzzle solving 5
+64e095,81,106,Puzzle solving 4
+2e01e1,99,106,Puzzle solving 5
+e1822d,82,106,Puzzle solving 4
+b7eb6c,89,106,Puzzle solving 5
+80e28a,81,106,Puzzle solving 4
+9109c8,67,106,Puzzle solving 4
+667be5,105,106,Puzzle solving 4
+5a5b0f,65,106,Puzzle solving 3
+6c1e67,104,106,Puzzle solving 4
+511a41,91,106,Puzzle solving 4
+1b6453,5,6,Hint failed to obtain
+1b6453,29,30,Hint failed to obtain
+1b6453,31,32,Hint obtained
+1b6453,36,37,Hint obtained
+1b6453,44,45,Hint failed to obtain
+1b6453,46,47,Hint failed to obtain
+1b6453,47,48,Hint obtained
+1b6453,58,59,Hint failed to obtain
+1b6453,59,60,Hint failed to obtain
+1b6453,60,61,Hint obtained
+1b6453,74,75,Hint obtained
+1b6453,77,78,Hint failed to obtain
+1b6453,79,80,Hint obtained
+1b6453,84,85,Hint obtained
+c1dfd9,24,25,Hint obtained
+c1dfd9,38,39,Hint failed to obtain
+c1dfd9,42,43,Hint failed to obtain
+c1dfd9,45,46,Hint failed to obtain
+c1dfd9,46,47,Hint obtained
+c1dfd9,47,48,Hint failed to obtain
+c1dfd9,49,50,Hint obtained
+c1dfd9,67,68,Hint failed to obtain
+c1dfd9,68,69,Hint failed to obtain
+c1dfd9,69,70,Hint failed to obtain
+c1dfd9,70,71,Hint failed to obtain
+c1dfd9,71,72,Hint failed to obtain
+c1dfd9,72,73,Hint obtained
+c1dfd9,74,75,Hint failed to obtain
+c1dfd9,74,75,Hint obtained
+fe5dbb,53,54,Hint failed to obtain
+fe5dbb,55,56,Hint failed to obtain
+fe5dbb,56,57,Hint obtained
+fe5dbb,58,59,Hint failed to obtain
+fe5dbb,59,60,Hint failed to obtain
+fe5dbb,60,61,Hint obtained
+fe5dbb,64,65,Hint obtained
+0ade7c,39,40,Hint failed to obtain
+0ade7c,41,42,Hint failed to obtain
+0ade7c,42,43,Hint obtained
+0ade7c,53,54,Hint failed to obtain
+0ade7c,55,56,Hint obtained
+0ade7c,69,70,Hint obtained
+0ade7c,88,89,Hint obtained
+b1d578,23,24,Hint failed to obtain
+b1d578,29,30,Hint obtained
+b1d578,43,44,Hint obtained
+b1d578,52,53,Hint obtained
+b1d578,70,71,Hint failed to obtain
+b1d578,72,73,Hint failed to obtain
+b1d578,73,74,Hint failed to obtain
+b1d578,74,75,Hint failed to obtain
+b1d578,77,78,Hint failed to obtain
+b1d578,82,83,Hint obtained
+17ba07,51,52,Hint obtained
+17ba07,59,60,Hint failed to obtain
+17ba07,61,62,Hint failed to obtain
+17ba07,63,64,Hint failed to obtain
+17ba07,64,65,Hint obtained
+17ba07,68,69,Hint failed to obtain
+17ba07,69,70,Hint obtained
+17ba07,77,78,Hint obtained
+17ba07,78,79,Hint failed to obtain
+17ba07,80,81,Hint failed to obtain
+17ba07,81,82,Hint obtained
+17ba07,86,87,Hint obtained
+17ba07,94,95,Hint obtained
+17ba07,95,96,Hint failed to obtain
+17ba07,98,99,Hint obtained
+17ba07,99,100,Hint obtained
+7b5200,7,8,Hint failed to obtain
+7b5200,8,9,Hint failed to obtain
+7b5200,10,11,Hint obtained
+7b5200,13,14,Hint failed to obtain
+7b5200,16,17,Hint obtained
+7b5200,32,33,Hint failed to obtain
+7b5200,33,34,Hint failed to obtain
+7b5200,33,34,Hint obtained
+7b5200,38,39,Hint failed to obtain
+7b5200,39,40,Hint obtained
+7b5200,52,53,Hint obtained
+7b5200,81,82,Hint failed to obtain
+7b5200,81,82,Hint obtained
+bd307a,16,17,Hint failed to obtain
+bd307a,18,19,Hint obtained
+bd307a,25,26,Hint obtained
+bd307a,26,27,Hint failed to obtain
+bd307a,28,29,Hint obtained
+bd307a,30,31,Hint failed to obtain
+bd307a,31,32,Hint obtained
+bd307a,37,38,Hint obtained
+bd307a,45,46,Hint obtained
+bd307a,54,55,Hint obtained
+bd307a,71,72,Hint obtained
+bd307a,92,93,Hint obtained
+fa35e1,63,64,Hint obtained
+fa35e1,80,81,Hint failed to obtain
+fa35e1,82,83,Hint failed to obtain
+fa35e1,83,84,Hint obtained
+fa35e1,84,85,Hint failed to obtain
+fa35e1,85,86,Hint obtained
+fa35e1,87,88,Hint failed to obtain
+fa35e1,88,89,Hint failed to obtain
+fa35e1,89,90,Hint failed to obtain
+fa35e1,91,92,Hint obtained
+fa35e1,95,96,Hint failed to obtain
+fa35e1,96,97,Hint obtained
+f1abd6,66,67,Hint obtained
+f1abd6,98,99,Hint failed to obtain
+f1abd6,100,101,Hint failed to obtain
+f1abd6,101,102,Hint failed to obtain
+f1abd6,104,105,Hint obtained
+1574bd,26,27,Hint obtained
+1574bd,49,50,Hint failed to obtain
+1574bd,50,51,Hint failed to obtain
+1574bd,52,53,Hint obtained
+1574bd,58,59,Hint obtained
+1574bd,65,66,Hint obtained
+1574bd,65,66,Hint obtained
+1574bd,68,69,Hint failed to obtain
+1574bd,69,70,Hint obtained
+0716d9,44,45,Hint obtained
+0716d9,48,49,Hint obtained
+9e6a55,12,13,Hint failed to obtain
+9e6a55,18,19,Hint obtained
+9e6a55,23,24,Hint failed to obtain
+9e6a55,24,25,Hint failed to obtain
+9e6a55,25,26,Hint failed to obtain
+9e6a55,26,27,Hint failed to obtain
+9e6a55,27,28,Hint obtained
+9e6a55,31,32,Hint failed to obtain
+9e6a55,33,34,Hint failed to obtain
+9e6a55,35,36,Hint failed to obtain
+9e6a55,71,72,Hint failed to obtain
+9e6a55,73,74,Hint failed to obtain
+9e6a55,75,76,Hint failed to obtain
+9e6a55,76,77,Hint failed to obtain
+9e6a55,89,90,Hint obtained
+9e6a55,90,91,Hint obtained
+b3f0c7,17,18,Hint obtained
+b3f0c7,41,42,Hint failed to obtain
+b3f0c7,43,44,Hint failed to obtain
+b3f0c7,43,44,Hint failed to obtain
+b3f0c7,44,45,Hint obtained
+b3f0c7,69,70,Hint obtained
+b3f0c7,74,75,Hint obtained
+b3f0c7,80,81,Hint failed to obtain
+b3f0c7,80,81,Hint obtained
+91032a,7,8,Hint failed to obtain
+91032a,15,16,Hint obtained
+91032a,25,26,Hint failed to obtain
+91032a,26,27,Hint failed to obtain
+91032a,28,29,Hint failed to obtain
+91032a,43,44,Hint failed to obtain
+91032a,53,54,Hint failed to obtain
+91032a,63,64,Hint obtained
+91032a,75,76,Hint failed to obtain
+91032a,85,86,Hint failed to obtain
+91032a,89,90,Hint failed to obtain
+91032a,90,91,Hint failed to obtain
+472b07,69,70,Hint obtained
+472b07,78,79,Hint failed to obtain
+472b07,79,80,Hint obtained
+472b07,84,85,Hint failed to obtain
+472b07,85,86,Hint obtained
+472b07,88,89,Hint obtained
+12c6fc,22,23,Hint failed to obtain
+12c6fc,22,23,Hint obtained
+12c6fc,26,27,Hint obtained
+12c6fc,28,29,Hint failed to obtain
+12c6fc,29,30,Hint obtained
+12c6fc,55,56,Hint failed to obtain
+12c6fc,56,57,Hint failed to obtain
+12c6fc,58,59,Hint obtained
+12c6fc,60,61,Hint failed to obtain
+12c6fc,61,62,Hint failed to obtain
+12c6fc,61,62,Hint obtained
+12c6fc,62,63,Hint obtained
+12c6fc,63,64,Hint obtained
+12c6fc,64,65,Hint obtained
+12c6fc,71,72,Hint failed to obtain
+12c6fc,71,73,Hint failed to obtain
+12c6fc,73,74,Hint obtained
+12c6fc,74,75,Hint obtained
+d435a6,22,23,Hint obtained
+d435a6,33,34,Hint obtained
+d435a6,56,57,Hint failed to obtain
+d435a6,58,59,Hint failed to obtain
+d435a6,61,62,Hint failed to obtain
+d435a6,62,63,Hint failed to obtain
+d435a6,64,65,Hint obtained
+d435a6,70,71,Hint failed to obtain
+d435a6,71,72,Hint obtained
+f6e112,26,27,Hint obtained
+f6e112,32,33,Hint failed to obtain
+f6e112,41,42,Hint failed to obtain
+f6e112,42,43,Hint failed to obtain
+f6e112,43,44,Hint failed to obtain
+f6e112,44,45,Hint failed to obtain
+f6e112,46,47,Hint failed to obtain
+f6e112,47,48,Hint failed to obtain
+f6e112,58,59,Hint failed to obtain
+f6e112,60,61,Hint failed to obtain
+f6e112,63,64,Hint failed to obtain
+f6e112,64,65,Hint failed to obtain
+f6e112,67,68,Hint failed to obtain
+f6e112,68,69,Hint failed to obtain
+f6e112,81,82,Hint failed to obtain
+f6e112,81,82,Hint failed to obtain
+887309,23,23,Hint failed to obtain
+887309,27,27,Hint obtained
+887309,33,34,Hint obtained
+887309,44,45,Hint failed to obtain
+887309,46,47,Hint obtained
+887309,55,56,Hint failed to obtain
+887309,56,57,Hint failed to obtain
+887309,57,58,Hint failed to obtain
+887309,58,59,Hint failed to obtain
+887309,59,60,Hint failed to obtain
+887309,64,65,Hint failed to obtain
+887309,64,65,Hint failed to obtain
+887309,67,68,Hint failed to obtain
+887309,68,69,Hint failed to obtain
+887309,74,75,Hint failed to obtain
+887309,75,76,Hint failed to obtain
+887309,78,79,Hint failed to obtain
+887309,78,79,Hint failed to obtain
+887309,79,80,Hint failed to obtain
+887309,89,90,Hint failed to obtain
+887309,91,92,Hint failed to obtain
+bc33ea,29,30,Hint failed to obtain
+bc33ea,30,31,Hint obtained
+bc33ea,51,52,Hint failed to obtain
+bc33ea,52,53,Hint failed to obtain
+bc33ea,53,54,Hint failed to obtain
+bc33ea,56,57,Hint obtained
+bc33ea,64,65,Hint failed to obtain
+bc33ea,66,67,Hint obtained
+bc33ea,80,81,Hint obtained
+bc33ea,92,93,Hint failed to obtain
+bc33ea,93,94,Hint failed to obtain
+0a57cb,19,20,Hint failed to obtain
+0a57cb,21,22,Hint obtained
+0a57cb,42,43,Hint obtained
+0a57cb,42,43,Hint obtained
+0a57cb,55,56,Hint failed to obtain
+0a57cb,56,57,Hint obtained
+0a57cb,69,70,Hint obtained
+0a57cb,71,72,Hint failed to obtain
+0a57cb,72,73,Hint obtained
+7719a1,44,45,Hint failed to obtain
+7719a1,58,59,Hint failed to obtain
+7719a1,61,62,Hint obtained
+7719a1,66,67,Hint obtained
+7719a1,83,84,Hint failed to obtain
+7719a1,85,86,Hint obtained
+22d200,25,26,Hint obtained
+22d200,48,49,Hint obtained
+22d200,75,76,Hint obtained
+632667,21,21,Hint obtained
+632667,32,33,Hint obtained
+632667,41,42,Hint failed to obtain
+632667,42,43,Hint failed to obtain
+632667,43,44,Hint failed to obtain
+632667,45,46,Hint failed to obtain
+632667,46,47,Hint failed to obtain
+632667,48,49,Hint failed to obtain
+632667,49,50,Hint failed to obtain
+632667,50,51,Hint failed to obtain
+632667,51,52,Hint obtained
+632667,64,65,Hint obtained
+632667,75,76,Hint obtained
+cb4e52,25,26,Hint failed to obtain
+cb4e52,26,27,Hint failed to obtain
+cb4e52,27,28,Hint failed to obtain
+cb4e52,29,30,Hint failed to obtain
+cb4e52,42,43,Hint obtained
+cb4e52,47,48,Hint obtained
+cb4e52,64,65,Hint failed to obtain
+cb4e52,65,66,Hint obtained
+cb4e52,69,70,Hint obtained
+cb4e52,73,74,Hint obtained
+cb4e52,88,89,Hint failed to obtain
+cb4e52,96,97,Hint obtained
+b6692e,23,24,Hint obtained
+b6692e,29,30,Hint failed to obtain
+b6692e,31,32,Hint failed to obtain
+b6692e,32,33,Hint failed to obtain
+b6692e,33,34,Hint failed to obtain
+b6692e,34,35,Hint failed to obtain
+b6692e,35,36,Hint failed to obtain
+b6692e,36,37,Hint failed to obtain
+b6692e,36,37,Hint failed to obtain
+b6692e,37,38,Hint failed to obtain
+b6692e,39,40,Hint failed to obtain
+b6692e,39,40,Hint failed to obtain
+b6692e,40,41,Hint obtained
+b6692e,64,65,Hint failed to obtain
+b6692e,67,68,Hint failed to obtain
+b6692e,68,69,Hint obtained
+b6692e,69,70,Hint failed to obtain
+b6692e,70,71,Hint failed to obtain
+b6692e,71,72,Hint failed to obtain
+b6692e,71,72,Hint failed to obtain
+b6692e,72,73,Hint failed to obtain
+b6692e,72,73,Hint failed to obtain
+b6692e,72,73,Hint failed to obtain
+b6692e,72,73,Hint failed to obtain
+b6692e,73,74,Hint failed to obtain
+b6692e,73,74,Hint failed to obtain
+b6692e,73,74,Hint failed to obtain
+b6692e,74,75,Hint failed to obtain
+b6692e,76,77,Hint failed to obtain
+b6692e,77,78,Hint obtained
+b6692e,79,80,Hint failed to obtain
+b6692e,80,81,Hint failed to obtain
+b6692e,81,82,Hint failed to obtain
+b6692e,86,87,Hint failed to obtain
+b6692e,87,88,Hint obtained
+b6692e,89,89,Hint failed to obtain
+b6692e,97,98,Hint failed to obtain
+b6692e,98,99,Hint failed to obtain
+b6692e,102,103,Hint failed to obtain
+b6692e,102,103,Hint failed to obtain
+b6692e,103,104,Hint failed to obtain
+b6692e,104,105,Hint failed to obtain
+f1f836,56,57,Hint failed to obtain
+f1f836,56,57,Hint failed to obtain
+f1f836,57,58,Hint failed to obtain
+f1f836,58,59,Hint obtained
+f1f836,70,71,Hint obtained
+f1f836,85,86,Hint failed to obtain
+f1f836,86,87,Hint obtained
+f1f836,94,95,Hint failed to obtain
+f1f836,95,96,Hint failed to obtain
+f1f836,97,98,Hint failed to obtain
+972a67,19,20,Hint failed to obtain
+972a67,31,32,Hint obtained
+972a67,34,35,Hint obtained
+972a67,40,41,Hint obtained
+972a67,47,48,Hint obtained
+972a67,53,54,Hint obtained
+972a67,56,57,Hint obtained
+fc074d,19,20,Hint failed to obtain
+fc074d,21,22,Hint failed to obtain
+fc074d,22,23,Hint failed to obtain
+fc074d,25,26,Hint failed to obtain
+fc074d,35,36,Hint obtained
+fc074d,39,40,Hint failed to obtain
+fc074d,40,41,Hint failed to obtain
+fc074d,44,45,Hint failed to obtain
+fc074d,46,47,Hint failed to obtain
+fc074d,47,48,Hint failed to obtain
+fc074d,48,49,Hint failed to obtain
+fc074d,49,50,Hint failed to obtain
+fc074d,50,51,Hint failed to obtain
+fc074d,56,57,Hint failed to obtain
+fc074d,58,59,Hint failed to obtain
+fc074d,60,61,Hint failed to obtain
+fc074d,62,63,Hint obtained
+fc074d,66,67,Hint failed to obtain
+fc074d,67,68,Hint failed to obtain
+fc074d,69,70,Hint failed to obtain
+fc074d,69,71,Hint failed to obtain
+fc074d,71,72,Hint failed to obtain
+fc074d,72,73,Hint failed to obtain
+fc074d,75,76,Hint failed to obtain
+fc074d,76,77,Hint failed to obtain
+cb7a1d,15,16,Hint failed to obtain
+cb7a1d,19,20,Hint failed to obtain
+cb7a1d,23,24,Hint obtained
+cb7a1d,41,42,Hint obtained
+cb7a1d,50,51,Hint obtained
+cb7a1d,63,64,Hint obtained
+ca3512,30,31,Hint obtained
+ca3512,75,76,Hint failed to obtain
+ca3512,83,84,Hint failed to obtain
+ca3512,85,86,Hint obtained
+af3e13,17,18,Hint obtained
+af3e13,31,32,Hint obtained
+af3e13,51,52,Hint obtained
+af3e13,69,70,Hint failed to obtain
+af3e13,71,72,Hint failed to obtain
+af3e13,72,73,Hint obtained
+92cfce,5,6,Hint obtained
+92cfce,17,18,Hint obtained
+92cfce,40,41,Hint obtained
+92cfce,45,46,Hint obtained
+92cfce,65,66,Hint obtained
+92cfce,71,72,Hint obtained
+92cfce,74,75,Hint obtained
+92cfce,86,87,Hint obtained
+92cfce,89,90,Hint obtained
+92cfce,97,98,Hint obtained
+92cfce,103,104,Hint obtained
+fb6443,39,40,Hint obtained
+fb6443,56,57,Hint obtained
+fb6443,71,72,Hint obtained
+fb6443,85,86,Hint obtained
+827bfc,2,3,Hint obtained
+827bfc,32,33,Hint failed to obtain
+827bfc,32,33,Hint obtained
+827bfc,43,44,Hint failed to obtain
+827bfc,44,45,Hint obtained
+827bfc,62,63,Hint failed to obtain
+827bfc,63,64,Hint failed to obtain
+827bfc,63,64,Hint failed to obtain
+827bfc,65,66,Hint obtained
+827bfc,82,83,Hint obtained
+827bfc,82,83,Hint obtained
+827bfc,83,84,Hint obtained
+827bfc,86,87,Hint obtained
+827bfc,96,97,Hint obtained
+827bfc,98,99,Hint obtained
+64e095,10,11,Hint obtained
+64e095,35,36,Hint failed to obtain
+64e095,37,38,Hint failed to obtain
+64e095,39,40,Hint obtained
+64e095,68,69,Hint obtained
+64e095,89,90,Hint obtained
+64e095,97,98,Hint obtained
+2e01e1,20,21,Hint obtained
+2e01e1,22,23,Hint failed to obtain
+2e01e1,24,25,Hint obtained
+2e01e1,40,41,Hint obtained
+2e01e1,53,54,Hint failed to obtain
+2e01e1,55,56,Hint obtained
+2e01e1,67,68,Hint obtained
+2e01e1,68,69,Hint failed to obtain
+2e01e1,69,70,Hint failed to obtain
+2e01e1,70,71,Hint failed to obtain
+2e01e1,71,72,Hint obtained
+2e01e1,84,85,Hint failed to obtain
+2e01e1,84,85,Hint failed to obtain
+2e01e1,85,86,Hint obtained
+e1822d,4,5,Hint obtained
+e1822d,8,9,Hint obtained
+e1822d,64,65,Hint obtained
+e1822d,76,77,Hint obtained
+b7eb6c,24,25,Hint failed to obtain
+b7eb6c,26,27,Hint obtained
+b7eb6c,40,41,Hint failed to obtain
+b7eb6c,42,43,Hint obtained
+b7eb6c,79,80,Hint failed to obtain
+b7eb6c,80,81,Hint failed to obtain
+b7eb6c,81,82,Hint obtained
+b7eb6c,90,91,Hint obtained
+b7eb6c,96,97,Hint obtained
+80e28a,8,9,Hint obtained
+80e28a,25,26,Hint failed to obtain
+80e28a,28,29,Hint failed to obtain
+80e28a,29,30,Hint failed to obtain
+80e28a,29,30,Hint failed to obtain
+80e28a,73,74,Hint failed to obtain
+80e28a,75,76,Hint failed to obtain
+80e28a,76,77,Hint failed to obtain
+80e28a,76,77,Hint failed to obtain
+54ceb9,16,17,Hint obtained
+54ceb9,52,53,Hint failed to obtain
+54ceb9,54,55,Hint failed to obtain
+54ceb9,56,57,Hint failed to obtain
+54ceb9,57,58,Hint failed to obtain
+54ceb9,58,59,Hint obtained
+54ceb9,59,60,Hint obtained
+9109c8,44,45,Hint obtained
+667be5,34,35,Hint failed to obtain
+5a5b0f,31,32,Hint obtained
+5a5b0f,45,46,Hint failed to obtain
+5a5b0f,49,50,Hint obtained
+5a5b0f,61,62,Hint failed to obtain
+5a5b0f,61,62,Hint failed to obtain
+5a5b0f,61,62,Hint failed to obtain
+5a5b0f,66,67,Hint failed to obtain
+5a5b0f,81,82,Hint obtained
+511a41,9,10,Hint failed to obtain
+511a41,36,37,Hint failed to obtain
+511a41,45,46,Hint obtained
