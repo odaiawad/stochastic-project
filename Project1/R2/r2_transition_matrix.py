@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch
 
-CSV = "seq_all.csv"
+CSV = "../data/seq_all.csv"
 MIN_EDGE = 0.02      # diagram only draws arrows with probability >= this value
 
 states = ["Puzzle solving 1", "Puzzle solving 2", "Puzzle solving 3",
