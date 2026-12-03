@@ -1,5 +1,4 @@
-
-# R1 — Problem and Model
+# Problem and Model
 
 ## Analyzing Team Activities in an Educational Escape Room
 
