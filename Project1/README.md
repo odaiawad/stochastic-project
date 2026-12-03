@@ -36,7 +36,7 @@ It contains:
 - Each row represents one participating team.
 - Each column represents one minute of the activity.
 - The recorded activities describe what each team was doing during that minute.
-- The activity sequences cover up to 106 minutes.
+- The recorded timeline contains up to 106 minutes.
 
 The data allows us to follow each team's progress and identify transitions between consecutive activities.
 
@@ -60,7 +60,19 @@ We represent the recorded team activities using seven states:
 
 These states are based on the activity labels recorded in the original `seq_all.csv` file.
 
-### 4. How the Model Represents Team Activities
+### 4. Classification of States
+
+The seven states represent different activities that teams perform during the Escape Room challenge.
+
+At this stage, we do not assume that any state is naturally absorbing. A state is classified as absorbing only if the transition matrix confirms that the process remains in that state with probability 1.
+
+The classification will be verified after constructing the transition matrix in R2.
+
+For R5, if the model does not contain a natural absorbing state, **Puzzle solving 5 (S5)** will be selected as a target state and temporarily treated as an absorbing state.
+
+This will allow us to calculate the probability and expected number of steps required to reach the fifth puzzle for the first time.
+
+### 5. How the Model Represents Team Activities
 
 Each team has a sequence of recorded activities over time.
 
@@ -74,7 +86,7 @@ Our model uses these consecutive observations to calculate the probability of tr
 
 By combining the activity sequences of all teams, we can build a transition matrix that represents the observed behavior across the dataset.
 
-### 5. Modeling Assumptions
+### 6. Modeling Assumptions
 
 To build our model, we make the following assumptions:
 
@@ -82,22 +94,24 @@ To build our model, we make the following assumptions:
 2. Each time step represents one minute of the recorded activity.
 3. The seven recorded activity categories represent the states of our Markov Chain.
 4. Transitions are calculated between consecutive recorded minutes for each team.
-5. Missing observations are not treated as additional states or transitions.
+5. Missing observations are not treated as additional states or transitions, and transitions are not created across missing intervals.
 6. We use a first-order Markov assumption, where the next recorded activity depends on the current activity.
 
 These assumptions allow us to represent the teams' activities using a finite-state model.
 
-### 6. Why We Chose a Markov Chain
+### 7. Why We Chose a Markov Chain
 
 A Markov Chain is suitable for this project because the dataset contains real sequences of activities recorded over time.
 
 Each activity can be represented as a state, and changes between consecutive activities can be used to estimate transition probabilities.
 
-The current activity provides a simplified representation of the team's progress and allows us to study how teams move between different puzzle-solving stages.
+We assume that the current activity provides a sufficient summary of the team's progress for estimating the next activity, without requiring the complete history of previous activities.
 
-This makes a Discrete-Time Markov Chain an appropriate mathematical approach for analyzing the recorded activity sequences.
+This is a reasonable simplifying assumption for analyzing the recorded activity sequences, while acknowledging that previous activities may also influence real team behavior.
 
-### 7. What We Want to Discover
+This makes a Discrete-Time Markov Chain an appropriate mathematical approach for our project.
+
+### 8. What We Want to Discover
 
 Through this model, we aim to investigate:
 
