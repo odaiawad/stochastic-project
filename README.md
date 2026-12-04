@@ -6,7 +6,8 @@ Discrete-Time Markov Chain (DTMC) analysis of team activities in an educational 
 
 ```
 .
-├── data/        # raw dataset files (seq_all.csv, grades.csv, long_data.csv)
+├── main.py      # runs all requirements in order
+├── data/        # raw dataset (seq_all.csv)
 ├── src/         # python scripts for R2, R3, R4, R5
 ├── outputs/     # generated transition matrices (P.npy, csvs) and plots
 └── docs/        # written notes and results for each requirement
@@ -18,9 +19,15 @@ Discrete-Time Markov Chain (DTMC) analysis of team activities in an educational 
 - [R3 — n-Step Behavior](docs/r3_n_step_behavior.md)
 - [R4 — Steady State](docs/r4_steady_state.md)
 
-## Running the Scripts
+## Running the Project
 
-From the repo root:
+Run everything from the repo root:
+
+```bash
+python main.py
+```
+
+Or run individual scripts:
 
 ```bash
 python src/r2_transition_matrix.py
