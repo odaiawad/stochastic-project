@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 
-R2_DIR = Path(__file__).resolve().parents[1] / "R2"
+OUTPUTS_DIR = Path(__file__).resolve().parents[1] / "outputs"
 STEP_COUNTS = (2, 3, 100)
 SELECTED_TRANSITIONS = (
     ("Puzzle solving 1", "Puzzle solving 2"),
@@ -17,8 +17,8 @@ SELECTED_TRANSITIONS = (
 
 def load_transition_matrix() -> pd.DataFrame:
     """Load full-precision R2 probabilities and their state labels."""
-    states = pd.read_csv(R2_DIR / "P_estimated.csv", index_col=0, nrows=0).columns
-    probabilities = np.load(R2_DIR / "P.npy")
+    states = pd.read_csv(OUTPUTS_DIR / "P_estimated.csv", index_col=0, nrows=0).columns
+    probabilities = np.load(OUTPUTS_DIR / "P.npy")
     return pd.DataFrame(probabilities, index=states, columns=states)
 
 
