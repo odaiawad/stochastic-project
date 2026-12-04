@@ -1,6 +1,7 @@
 # r2_transition_matrix.py  -- Project 1, R2
 # Builds the transition matrix P from the real player sequences in seq_all.csv,
 # verifies that every row sums to 1, and draws the state-transition diagram.
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -8,7 +9,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, FancyArrowPatch
 
-CSV = "../data/seq_all.csv"
+BASE_DIR = Path(__file__).resolve().parent.parent
+CSV = BASE_DIR / "data" / "seq_all.csv"
+OUT_DIR = BASE_DIR / "outputs"
+OUT_DIR.mkdir(exist_ok=True)
 MIN_EDGE = 0.02      # diagram only draws arrows with probability >= this value
 
 states = ["Puzzle solving 1", "Puzzle solving 2", "Puzzle solving 3",
@@ -50,9 +54,9 @@ for s, r in zip(states, row_sums):
     print(f"  {s:<24s} {r:.10f}")
 print("All rows sum to 1:", np.allclose(row_sums, 1.0))
 
-np.save("P.npy", P)                      # shared with R3, R4, R5 (state order = `states`)
-counts.to_csv("transition_counts.csv")
-P_df.round(6).to_csv("P_estimated.csv")
+np.save(OUT_DIR / "P.npy", P)                      # shared with R3, R4, R5 (state order = `states`)
+counts.to_csv(OUT_DIR / "transition_counts.csv")
+P_df.round(6).to_csv(OUT_DIR / "P_estimated.csv")
 
 # ---------- 5. State-transition diagram ----------
 # Layout: the five puzzles in a row (the progression), the two hint states below.
@@ -106,7 +110,7 @@ ax.set_title(f"State-transition diagram (arrows with probability >= {MIN_EDGE}; 
              "label sits next to the source state; full matrix in P_estimated.csv)",
              fontsize=11)
 plt.tight_layout()
-plt.savefig("transition_diagram.png", dpi=200)
+plt.savefig(OUT_DIR / "transition_diagram.png", dpi=200)
 
 # ---------- 6. Heatmap of the full matrix ----------
 fig, ax = plt.subplots(figsize=(9, 7))
@@ -122,4 +126,4 @@ ax.set_xlabel("To state"); ax.set_ylabel("From state")
 ax.set_title("Estimated transition matrix P")
 fig.colorbar(im, ax=ax, fraction=0.046)
 plt.tight_layout()
-plt.savefig("transition_matrix_heatmap.png", dpi=200)
+plt.savefig(OUT_DIR / "transition_matrix_heatmap.png", dpi=200)
