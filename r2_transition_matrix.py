@@ -1,125 +1,75 @@
-# r2_transition_matrix.py  -- Project 1, R2
-# Builds the transition matrix P from the real player sequences in seq_all.csv,
-# verifies that every row sums to 1, and draws the state-transition diagram.
+# r2_transition_matrix_numpy.py -- Project 1, R2 (numpy only, built from scratch)
+# Reads the player sequences, counts transitions, builds P, checks that every
+# row sums to 1, and writes a state-transition diagram description (Graphviz).
 import numpy as np
-import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, FancyArrowPatch
 
 CSV = "seq_all.csv"
-MIN_EDGE = 0.02      # diagram only draws arrows with probability >= this value
+MIN_EDGE = 0.02          # the diagram only includes arrows with probability >= this
 
 states = ["Puzzle solving 1", "Puzzle solving 2", "Puzzle solving 3",
           "Puzzle solving 4", "Puzzle solving 5",
           "Hint obtained", "Hint failed to obtain"]
-short = ["Puzzle 1", "Puzzle 2", "Puzzle 3", "Puzzle 4", "Puzzle 5",
-         "Hint\nobtained", "Hint\nfailed"]
+index = {name: k for k, name in enumerate(states)}
+n = len(states)
 
-# ---------- 1. Load data: one row per player, one column per time step ----------
-# Rows are padded with empty cells after a player's sequence ends; drop them.
-raw = pd.read_csv(CSV)
-sequences = [row.dropna().tolist() for _, row in raw.iterrows()]
-print(f"Players: {len(sequences)} | time steps per player: "
-      f"{min(map(len, sequences))} to {max(map(len, sequences))}")
+# ---------- 1. Load data (plain Python file reading) ----------
+# Line 1 is the header (T1, T2, ...). Each other line is one player; cells after
+# the end of a player's sequence are empty padding and are skipped.
+sequences = []
+with open(CSV, encoding="utf-8-sig") as f:
+    lines = f.read().splitlines()
+for line in lines[1:]:
+    cells = [c.strip() for c in line.split(",")]
+    seq = [index[c] for c in cells if c != ""]       # state names -> integers 0..6
+    if seq:
+        sequences.append(np.array(seq))
+
+lengths = [len(s) for s in sequences]
+print(f"Players: {len(sequences)} | time steps per player: {min(lengths)} to {max(lengths)}")
 
 # ---------- 2. Count transitions between consecutive time steps ----------
-counts = pd.DataFrame(0, index=states, columns=states)
+counts = np.zeros((n, n), dtype=int)
 for seq in sequences:
-    for a, b in zip(seq[:-1], seq[1:]):
-        counts.loc[a, b] += 1
-print("Total transitions counted:", int(counts.values.sum()), "\n")
+    np.add.at(counts, (seq[:-1], seq[1:]), 1)        # counts[from, to] += 1
+print("Total transitions counted:", counts.sum(), "\n")
 
-# ---------- 3. Estimate P (row-normalized counts) ----------
-P_df = counts.div(counts.sum(axis=1), axis=0)
-P = P_df.values
+# ---------- 3. Estimate P: divide each row by its total ----------
+row_totals = counts.sum(axis=1, keepdims=True)
+assert (row_totals > 0).all(), "A state has no outgoing transitions"
+P = counts / row_totals
 
 # ---------- 4. Verification ----------
-assert (counts.sum(axis=1) > 0).all(), "A state has no outgoing transitions"
 assert (P >= 0).all(), "Negative probability"
 row_sums = P.sum(axis=1)
 assert np.allclose(row_sums, 1.0), f"Rows do not sum to 1: {row_sums}"
 
-pd.set_option("display.width", 250)
-pd.set_option("display.max_columns", 20)
-print("Transition counts:\n", counts, "\n")
-print("Transition matrix P:\n", P_df.round(4), "\n")
-print("Row sums:")
-for s, r in zip(states, row_sums):
-    print(f"  {s:<24s} {r:.10f}")
+np.set_printoptions(linewidth=200, suppress=True)
+print("States (row/column order):")
+for k, name in enumerate(states):
+    print(f"  {k}: {name}")
+print("\nTransition counts:\n", counts)
+print("\nTransition matrix P:\n", np.round(P, 4))
+print("\nRow sums:", np.round(row_sums, 10))
 print("All rows sum to 1:", np.allclose(row_sums, 1.0))
 
-np.save("P.npy", P)                      # shared with R3, R4, R5 (state order = `states`)
-counts.to_csv("transition_counts.csv")
-P_df.round(6).to_csv("P_estimated.csv")
+# ---------- 5. Save results ----------
+np.save("P.npy", P)                                   # for R3, R4, R5
+np.savetxt("P_estimated.csv", P, delimiter=",", fmt="%.6f",
+           header=",".join(states), comments="")
+np.savetxt("transition_counts.csv", counts, delimiter=",", fmt="%d",
+           header=",".join(states), comments="")
 
-# ---------- 5. State-transition diagram ----------
-# Layout: the five puzzles in a row (the progression), the two hint states below.
-n = len(states)
-pos = {0: (-8, 2.5), 1: (-4, 2.5), 2: (0, 2.5), 3: (4, 2.5), 4: (8, 2.5),
-       5: (-2.6, -3.2), 6: (2.6, -3.2)}
-R = 0.9
-colors = ["#cfe2f3"] * 4 + ["#c6e0b4", "#fff2cc", "#f4cccc"]
-
-def label_point(p1, p2, rad, t):
-    """Point at fraction t along the arc3 curve from p1 to p2 (quadratic Bezier)."""
-    (x1, y1), (x2, y2) = p1, p2
-    cx = (x1 + x2) / 2 + rad * (y2 - y1)
-    cy = (y1 + y2) / 2 - rad * (x2 - x1)
-    return ((1-t)**2 * x1 + 2*t*(1-t) * cx + t**2 * x2,
-            (1-t)**2 * y1 + 2*t*(1-t) * cy + t**2 * y2)
-
-fig, ax = plt.subplots(figsize=(15, 8.5))
-ax.set_aspect("equal"); ax.axis("off")
-nodes = {}
-for i, (x, y) in pos.items():
-    nodes[i] = Circle((x, y), R, fc=colors[i], ec="black", lw=1.5, zorder=3)
-    ax.add_patch(nodes[i])
-    ax.text(x, y, short[i], ha="center", va="center", fontsize=11, zorder=4)
-
-for i in range(n):
-    for j in range(n):
-        p = P[i, j]
-        if p < MIN_EDGE:
-            continue
-        x1, y1 = pos[i]; x2, y2 = pos[j]
-        if i == j:                                         # self-loop, pointing outward
-            ux, uy = (0, 1) if i < 5 else (0, -1)
-            ax.add_patch(Circle((x1 + ux * (R + 0.3), y1 + uy * (R + 0.3)), 0.4,
-                                fill=False, ec="dimgray", lw=1.3))
-            ax.text(x1 + ux * (R + 1.05), y1 + uy * (R + 1.05), f"{p:.3f}",
-                    ha="center", va="center", fontsize=10, fontweight="bold")
-        else:
-            rad = 0.12
-            ax.add_patch(FancyArrowPatch(
-                (x1, y1), (x2, y2), connectionstyle=f"arc3,rad={rad}",
-                arrowstyle="-|>", mutation_scale=15, lw=1.0 + 7 * p, alpha=0.75,
-                color="dimgray", patchA=nodes[i], patchB=nodes[j],
-                shrinkA=2, shrinkB=2, zorder=2))
-            lx, ly = label_point((x1, y1), (x2, y2), rad, 0.3)   # near the source node
-            ax.text(lx, ly, f"{p:.2f}", ha="center", va="center", fontsize=8.5,
-                    bbox=dict(fc="white", ec="none", pad=0.5), zorder=5)
-
-ax.set_xlim(-10.2, 10.2); ax.set_ylim(-5.6, 5.0)
-ax.set_title(f"State-transition diagram (arrows with probability >= {MIN_EDGE}; "
-             "label sits next to the source state; full matrix in P_estimated.csv)",
-             fontsize=11)
-plt.tight_layout()
-plt.savefig("transition_diagram.png", dpi=200)
-
-# ---------- 6. Heatmap of the full matrix ----------
-fig, ax = plt.subplots(figsize=(9, 7))
-im = ax.imshow(P, cmap="Blues", vmin=0, vmax=1)
-ax.set_xticks(range(n)); ax.set_yticks(range(n))
-ax.set_xticklabels([s.replace("\n", " ") for s in short], rotation=40, ha="right")
-ax.set_yticklabels([s.replace("\n", " ") for s in short])
-for i in range(n):
-    for j in range(n):
-        ax.text(j, i, f"{P[i, j]:.3f}", ha="center", va="center", fontsize=8,
-                color="white" if P[i, j] > 0.55 else "black")
-ax.set_xlabel("To state"); ax.set_ylabel("From state")
-ax.set_title("Estimated transition matrix P")
-fig.colorbar(im, ax=ax, fraction=0.046)
-plt.tight_layout()
-plt.savefig("transition_matrix_heatmap.png", dpi=200)
+# ---------- 6. State-transition diagram (Graphviz text file) ----------
+# Paste the contents of transition_diagram.dot into https://dreampuf.github.io/GraphvizOnline
+# (or run: dot -Tpng transition_diagram.dot -o transition_diagram.png) to see it.
+with open("transition_diagram.dot", "w", encoding="utf-8") as f:
+    f.write("digraph G {\n  rankdir=LR;\n  node [shape=circle, style=filled, fillcolor=lightblue];\n")
+    f.write('  "Hint obtained" [fillcolor=lightyellow];\n')
+    f.write('  "Hint failed to obtain" [fillcolor=mistyrose];\n')
+    f.write('  "Puzzle solving 5" [fillcolor=darkseagreen1];\n')
+    for i in range(n):
+        for j in range(n):
+            if P[i, j] >= MIN_EDGE:
+                f.write(f'  "{states[i]}" -> "{states[j]}" [label="{P[i, j]:.3f}"];\n')
+    f.write("}\n")
+print(f"\nSaved P.npy, P_estimated.csv, transition_counts.csv, transition_diagram.dot")

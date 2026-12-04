@@ -1,0 +1,35 @@
+digraph G {
+  rankdir=LR;
+  node [shape=circle, style=filled, fillcolor=lightblue];
+  "Hint obtained" [fillcolor=lightyellow];
+  "Hint failed to obtain" [fillcolor=mistyrose];
+  "Puzzle solving 5" [fillcolor=darkseagreen1];
+  "Puzzle solving 1" -> "Puzzle solving 1" [label="0.918"];
+  "Puzzle solving 1" -> "Puzzle solving 2" [label="0.036"];
+  "Puzzle solving 1" -> "Hint obtained" [label="0.025"];
+  "Puzzle solving 2" -> "Puzzle solving 2" [label="0.811"];
+  "Puzzle solving 2" -> "Puzzle solving 3" [label="0.107"];
+  "Puzzle solving 2" -> "Hint obtained" [label="0.037"];
+  "Puzzle solving 2" -> "Hint failed to obtain" [label="0.045"];
+  "Puzzle solving 3" -> "Puzzle solving 3" [label="0.922"];
+  "Puzzle solving 3" -> "Hint obtained" [label="0.026"];
+  "Puzzle solving 3" -> "Hint failed to obtain" [label="0.032"];
+  "Puzzle solving 4" -> "Puzzle solving 4" [label="0.893"];
+  "Puzzle solving 4" -> "Puzzle solving 5" [label="0.034"];
+  "Puzzle solving 4" -> "Hint obtained" [label="0.048"];
+  "Puzzle solving 4" -> "Hint failed to obtain" [label="0.025"];
+  "Puzzle solving 5" -> "Puzzle solving 5" [label="0.958"];
+  "Puzzle solving 5" -> "Hint obtained" [label="0.038"];
+  "Hint obtained" -> "Puzzle solving 1" [label="0.081"];
+  "Hint obtained" -> "Puzzle solving 2" [label="0.031"];
+  "Hint obtained" -> "Puzzle solving 3" [label="0.214"];
+  "Hint obtained" -> "Puzzle solving 4" [label="0.099"];
+  "Hint obtained" -> "Puzzle solving 5" [label="0.029"];
+  "Hint obtained" -> "Hint obtained" [label="0.504"];
+  "Hint obtained" -> "Hint failed to obtain" [label="0.042"];
+  "Hint failed to obtain" -> "Puzzle solving 1" [label="0.030"];
+  "Hint failed to obtain" -> "Puzzle solving 2" [label="0.044"];
+  "Hint failed to obtain" -> "Puzzle solving 3" [label="0.084"];
+  "Hint failed to obtain" -> "Hint obtained" [label="0.177"];
+  "Hint failed to obtain" -> "Hint failed to obtain" [label="0.649"];
+}
