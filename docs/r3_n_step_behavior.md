@@ -5,7 +5,7 @@ Puzzle solving 1 in the first recorded minute (`T1` in
 [`seq_all.csv`](../data/seq_all.csv)), so the example starts with
 π = (1, 0, 0, 0, 0, 0, 0) in state order S1 through S7.
 
-The script uses the full-precision [R2 transition matrix](../R2/P.npy).
+The script uses the full-precision [R2 transition matrix](../outputs/P.npy).
 Following Section 3, it computes Pⁿ with NumPy's `matrix_power`, displays
 the matrix with state labels, and looks up selected entries by starting and
 ending state. The row-vector product πPⁿ gives the probability distribution
@@ -43,7 +43,7 @@ minute.
 From the repository root, with NumPy and pandas installed:
 
 ```sh
-python Project1/R3/r3_n_step_behavior.py
+python src/r3_n_step_behavior.py
 ```
 
 For another starting distribution, pass a pandas Series indexed by the

@@ -1,7 +1,7 @@
 # Project 1 R4 — Steady state
 
 The steady-state analysis uses the full-precision
-[R2 transition matrix](../R2/P.npy) and state order S1 through S7.
+[R2 transition matrix](../outputs/P.npy) and state order S1 through S7.
 
 None of the seven states have $P_{ii} = 1$, and every puzzle state communicates
 with every other state through the hint states with positive self-loops. Because
@@ -25,7 +25,7 @@ $\max_j \lvert (\pi P)_j - \pi_j \rvert = 1.39 \times 10^{-17}$:
 | S6 — Hint obtained | 0.080135 | 8.01% | 0.080167 | 0.080135 |
 | S7 — Hint failed to obtain | 0.067695 | 6.77% | 0.067955 | 0.067695 |
 
-At $n = 100$ (the large horizon in [R3](../R3/README.md)), the distribution is
+At $n = 100$ (the large horizon in [R3](r3_n_step_behavior.md)), the distribution is
 already within $3.44 \times 10^{-3}$ of $\pi$ from Puzzle 1 (and
 $\max_{i,j} \lvert (P^{100})_{ij} - \pi_j \rvert = 4.59 \times 10^{-3}$). At
 $n = 500$, all rows of $P^{500}$ match $\pi$ to $4.19 \times 10^{-12}$.
@@ -44,5 +44,5 @@ keep the chain communicating across puzzles.
 From the repository root:
 
 ```sh
-python Project1/R4/r4_steady_state.py
+python src/r4_steady_state.py
 ```

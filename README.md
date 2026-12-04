@@ -1,23 +1,31 @@
-# Stochastic Processes Project
+# Stochastic Processes — Project 1
 
-Course project for Fall 2026 (Markov Models & Hidden Markov Models).
+Discrete-Time Markov Chain (DTMC) analysis of team activities in an educational escape room (Fall 2026).
 
 ## Repo Structure
 
 ```
-Project1/
-├── README.md        # R1: problem statement, states, and assumptions
-├── data/            # dataset files (seq_all.csv)
-├── src/             # python scripts for R2, R3, R4, R5
-└── outputs/         # saved matrices (P.npy, csvs) and plots
+.
+├── data/        # raw dataset files (seq_all.csv, grades.csv, long_data.csv)
+├── src/         # python scripts for R2, R3, R4, R5
+├── outputs/     # generated transition matrices (P.npy, csvs) and plots
+└── docs/        # written notes and results for each requirement
 ```
 
-## Running Project 1
+## Documentation
+
+- [R1 — Problem and Model](docs/r1_problem_and_model.md)
+- [R3 — n-Step Behavior](docs/r3_n_step_behavior.md)
+- [R4 — Steady State](docs/r4_steady_state.md)
+
+## Running the Scripts
 
 From the repo root:
 
 ```bash
-python Project1/src/r2_transition_matrix.py
+python src/r2_transition_matrix.py
+python src/r3_n_step_behavior.py
+python src/r4_steady_state.py
 ```
 
-All Markov chain / HMM math is implemented from scratch using NumPy (pandas is used for loading data and matplotlib for plots).
+All Markov chain math is implemented from scratch using NumPy (pandas is used for loading data and matplotlib for plotting).

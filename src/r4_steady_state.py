@@ -5,16 +5,16 @@ from pathlib import Path
 
 import numpy as np
 
-PROJECT1_DIR = Path(__file__).resolve().parents[1]
-R2_DIR = PROJECT1_DIR / "R2"
-DATA_CSV = PROJECT1_DIR / "data" / "seq_all.csv"
+BASE_DIR = Path(__file__).resolve().parents[1]
+OUTPUTS_DIR = BASE_DIR / "outputs"
+DATA_CSV = BASE_DIR / "data" / "seq_all.csv"
 CONFIRM_STEPS = (100, 500)
 
 
 def load_transition_matrix() -> tuple[list[str], list[list[float]]]:
     """Load the full-precision R2 transition matrix (shared with R2 and R3)."""
-    p_npy = R2_DIR / "P.npy"
-    p_csv = R2_DIR / "P_estimated.csv"
+    p_npy = OUTPUTS_DIR / "P.npy"
+    p_csv = OUTPUTS_DIR / "P_estimated.csv"
     if p_npy.is_file() and p_csv.is_file():
         with p_csv.open("r", encoding="utf-8", newline="") as f:
             states = [s.strip() for s in next(csv.reader(f))[1:]]
