@@ -13,7 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 CSV = BASE_DIR / "data" / "seq_all.csv"
 OUT_DIR = BASE_DIR / "outputs"
 OUT_DIR.mkdir(exist_ok=True)
-MIN_EDGE = 0.02      # diagram only draws arrows with probability >= this value
+MIN_EDGE = 0.015      # diagram only draws arrows with probability >= this value
 
 states = ["Puzzle solving 1", "Puzzle solving 2", "Puzzle solving 3",
           "Puzzle solving 4", "Puzzle solving 5",
